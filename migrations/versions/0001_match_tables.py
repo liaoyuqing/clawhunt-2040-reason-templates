@@ -70,6 +70,9 @@ def upgrade() -> None:
     op.create_index("ix_match_reason_org_id", "match_reason", ["org_id"])
     op.create_index("ix_match_reason_site_id", "match_reason", ["site_id"])
     op.create_index("ix_match_reason_snapshot_id", "match_reason", ["snapshot_id"])
+    op.create_unique_constraint(
+        "uq_match_reason_replay_once", "match_reason", ["snapshot_id", "rank_index"]
+    )
 
 
 def downgrade() -> None:

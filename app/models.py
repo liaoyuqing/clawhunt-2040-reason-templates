@@ -12,7 +12,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any
 
-from sqlalchemy import DateTime, ForeignKey, Integer, JSON, Numeric, String, Text, Uuid
+from sqlalchemy import DateTime, ForeignKey, Integer, JSON, Numeric, String, Text, Uuid, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -68,6 +68,9 @@ class MatchReason(AuditedMixin, Base):
     """One generated reason, kept for audit next to the snapshot it came from."""
 
     __tablename__ = "match_reason"
+    __table_args__ = (
+        UniqueConstraint("snapshot_id", "rank_index", name="uq_match_reason_replay_once"),
+    )
 
     snapshot_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("match_snapshot.id", ondelete="CASCADE"), nullable=False, index=True

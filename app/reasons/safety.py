@@ -10,6 +10,7 @@ that were actually used and the sentence that was actually produced.
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Final
 
 #: Field names that must never appear in an evidence field path.
@@ -54,14 +55,24 @@ RELATION_FIELD_TOKENS: Final[tuple[str, ...]] = (
 #: Wording that would disclose a competitor or conflict relation.
 RELATION_WORDS: Final[tuple[str, ...]] = ("竞争", "竞品", "冲突", "对抗", "同业对手", "竞争对手")
 
-PHONE_PATTERN: Final[re.Pattern[str]] = re.compile(r"(?<!\d)(?:\+?86[ -]?)?1[3-9]\d{9}(?!\d)")
+#: Separators (space, dash, dot, full stop, full-width space) may sit between digits.
+PHONE_PATTERN: Final[re.Pattern[str]] = re.compile(
+    r"(?<!\d)(?:\+?86[\s-]?)?1[3-9](?:[\s.\-\u3000]?\d){9}(?!\d)"
+)
 EMAIL_PATTERN: Final[re.Pattern[str]] = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+#: Obfuscated mailboxes: name(at)host(dot)com, name [at] host [dot] com, name＠host。
+OBFUSCATED_EMAIL_PATTERN: Final[re.Pattern[str]] = re.compile(
+    r"[A-Za-z0-9._%+-]{2,}\s*(?:\(at\)|\[at\]|＠|\s@\s)\s*[A-Za-z0-9-]{2,}"
+    r"(?:\s*(?:\.|\(dot\)|\[dot\]|。)\s*[A-Za-z]{2,})+",
+    re.IGNORECASE,
+)
 LONG_DIGITS_PATTERN: Final[re.Pattern[str]] = re.compile(r"(?<!\d)\d{11,}(?!\d)")
 
 #: Text-level contact detectors, applied to every rendered sentence.
 CONTACT_TEXT_PATTERNS: Final[tuple[re.Pattern[str], ...]] = (
     PHONE_PATTERN,
     EMAIL_PATTERN,
+    OBFUSCATED_EMAIL_PATTERN,
     LONG_DIGITS_PATTERN,
 )
 
@@ -94,7 +105,10 @@ def relation_tokens_in_path(field_path: str) -> list[str]:
 
 
 def contains_contact_text(text: str) -> bool:
-    return any(pattern.search(text) for pattern in CONTACT_TEXT_PATTERNS)
+    """Detect contact data in any shape: full-width digits become ASCII first."""
+
+    normalized = unicodedata.normalize("NFKC", text)
+    return any(pattern.search(normalized) for pattern in CONTACT_TEXT_PATTERNS)
 
 
 def contains_relation_word(text: str) -> bool:

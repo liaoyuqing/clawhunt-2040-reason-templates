@@ -1,17 +1,10 @@
+command: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe scripts/pg16_smoke.py
+exit_code: 0
 dialect=postgresql
-server_version=16.16
-tables=alembic_version,match_factor,match_reason,match_snapshot
-snapshot_rows=1
+server_version_prefix=16
+tables=4
 factor_rows=6
 reason_rows=4
-sample_factor=industry_chain template_key=chain
 reason_texts=4
-rank=0 factor=supply_demand_complement contribution=12.00
-  text=需求「找供应链合作」↔ 对方能力「渠道资源·华东」（来源：会员自填，2026-11 更新）
-  evidence.entity=demand_item
-  evidence.entity_id=demand-1002
-  evidence.field_path=demand.demand_type_name
-  evidence.value=找供应链合作
-  evidence.source_label=需求登记
-  evidence.updated_at=2026-11-16T05:00:00+00:00
+log_lines=17
 RESULT=OK

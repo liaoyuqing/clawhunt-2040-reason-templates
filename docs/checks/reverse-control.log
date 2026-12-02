@@ -1,11 +1,8 @@
-command: scripts/reverse_control.py
+command: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe scripts/reverse_control.py
 exit_code: 0
 summary_line: RESULT=PASS controls=3/3
 
---- stdout ---
 control=AC4-contribution-threshold-5-to-0 before=True after_break=False after_restore=True verdict=PASS
 control=AC3-sort-ascending-instead-of-descending before=True after_break=False after_restore=True verdict=PASS
 control=AC2-remove-contact-guards before=True after_break=False after_restore=True verdict=PASS
 RESULT=PASS controls=3/3
---- stderr ---
-

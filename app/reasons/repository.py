@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.models import MatchFactor, MatchReason, MatchSnapshot as MatchSnapshotRow
@@ -81,6 +81,15 @@ def store_reasons(
     reasons: list[Reason],
     created_by: uuid.UUID,
 ) -> list[MatchReason]:
+    """Write the reasons of one snapshot, idempotent per (snapshot_id, rank_index).
+
+    A replay of the same persist call must not pile up a second copy, so the
+    previous rows of this snapshot are dropped inside the same transaction and
+    the unique index uq_match_reason_replay_once on (snapshot_id, rank_index) backstops a concurrent writer:
+    the loser of that race gets IntegrityError instead of writing duplicates.
+    """
+
+    session.execute(delete(MatchReason).where(MatchReason.snapshot_id == snapshot_row.id))
     rows: list[MatchReason] = []
     for index, reason in enumerate(reasons):
         row = MatchReason(

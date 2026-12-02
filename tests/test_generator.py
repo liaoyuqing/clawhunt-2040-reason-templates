@@ -336,3 +336,49 @@ def test_template_edit_propagates_into_generated_reasons(monkeypatch: pytest.Mon
     changed = reasons_for("case01")[1].text
     assert original != changed
     assert changed == "双方同属「企业服务」赛道，可在产业链上互相导流（来源：行业标签）"
+
+CONTACT_SHAPES = [
+    "13812345678",
+    "138 1234 5678",
+    "138.1234.5678",
+    "138-1234-5678",
+    "+86 138 1234 5678",
+    "请加 13812345678 细聊",
+    "１２３４５６７８９０１２３",
+]
+
+
+@pytest.mark.parametrize("text", CONTACT_SHAPES)
+def test_mobile_numbers_are_caught_in_every_separator_shape(text: str) -> None:
+    assert contains_contact_text(text) is True
+    with pytest.raises(UnsafeReason):
+        check_text(text)
+
+
+MAILBOX_SHAPES = [
+    "abc@example.com",
+    "abc(at)example.com",
+    "abc [at] example [dot] com",
+    "abc＠example.com",
+    "abc (at) example (dot) com",
+]
+
+
+@pytest.mark.parametrize("text", MAILBOX_SHAPES)
+def test_mailboxes_are_caught_including_obfuscated_ones(text: str) -> None:
+    assert contains_contact_text(text) is True
+    with pytest.raises(UnsafeReason):
+        check_text(text)
+
+
+BENIGN_TEXTS = [
+    "2026 年 11 月更新过企业简介",
+    "供需互补度 12.00 分",
+    "覆盖 3 个能力标签",
+]
+
+
+@pytest.mark.parametrize("text", BENIGN_TEXTS)
+def test_benign_sentences_are_not_flagged(text: str) -> None:
+    assert contains_contact_text(text) is False
+    check_text(text)
