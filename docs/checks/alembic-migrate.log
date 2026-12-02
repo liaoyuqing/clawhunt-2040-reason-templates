@@ -1,11 +1,4 @@
-ALEMBIC_EXIT=0
-tables=alembic_version,match_factor,match_reason,match_snapshot
-python.exe : INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
-At line:4 char:1
-+ & 'python' -m alembi ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (INFO  [alembic....mpl SQLiteImpl.:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
+﻿INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
 INFO  [alembic.runtime.migration] Running upgrade  -> 0001_match_tables, create match tables
+ALEMBIC_EXIT=0

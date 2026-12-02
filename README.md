@@ -52,6 +52,8 @@
 
 三张表都带平台统一审计列：id、org_id、site_id、created_at、created_by、updated_at、deleted_at（软删除）。
 
+该迁移已在 PostgreSQL 16.16 实例上跑过完整往返（downgrade base 再 upgrade head），日志见 docs/checks/pg16-migrate.log；同库内一次真实读写往返（写入快照 → 生成理由 → 落库 → 读回）见 docs/checks/pg16-roundtrip.log，脚本为 scripts/pg16_smoke.py。
+
 ## 启动接口
 
     python -m uvicorn app.api.main:app --port 8000
@@ -66,9 +68,9 @@
 
 ## 运行测试
 
-    python -m pytest -o addopts= -q
+    python -m pytest -v
 
-预期输出末行：96 passed, 1 warning in 1.06s
+预期输出末行：96 passed, 1 warning in 1.60s（逐条用例输出见 docs/checks/pytest.log）
 
 十次虚构案例的期望文本快照在 tests/fixtures/reason_snapshots.json，输入快照在 tests/fixtures/snapshots/case01..case10.json。
 
