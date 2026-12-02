@@ -6,6 +6,10 @@ import pytest
 
 from app.reasons import templates
 from app.reasons.safety import contains_contact_text, contains_relation_word
+from app.reasons.snapshot import MatchSnapshot
+from app.reasons.templates import TEMPLATES, TEMPLATE_KEYS, MissingTemplateValue, render, variables_of
+
+from tests.conftest import load_payload
 
 KNOWN_VARIABLES = {
     "demand_type_name",
@@ -80,3 +84,32 @@ def test_editing_the_template_changes_the_sentence(monkeypatch: pytest.MonkeyPat
 def test_template_module_exposes_no_prebuilt_sentences() -> None:
     for key, text in templates.TEMPLATES.items():
         assert "{" in text, key + " must still contain template variables"
+
+def test_every_planner_key_has_a_template_and_every_template_a_planner() -> None:
+    from app.reasons.planner import PLANNERS
+
+    assert set(PLANNERS) == set(TEMPLATE_KEYS) == {"complement", "chain", "region", "tag_match"}
+
+
+def test_a_value_that_looks_like_a_placeholder_is_not_expanded_again() -> None:
+    values = {name: "x" for name in variables_of("chain")}
+    values["track"] = "{track} 与 {demand_type_name}"
+    rendered = render("chain", values)
+    assert "{track} 与 {demand_type_name}" in rendered
+
+
+def test_a_template_variable_without_a_value_is_an_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(TEMPLATES, "chain", "双方同属「{track}」赛道 {ghost_field}")
+    with pytest.raises(MissingTemplateValue):
+        render("chain", {"track": "上下游"})
+
+
+def test_an_unknown_key_plans_to_nothing_so_the_factor_is_dropped() -> None:
+    from app.reasons.planner import plan_reason
+
+    snapshot = MatchSnapshot.from_payload(load_payload("case01"))
+    factor = snapshot.factors[0]
+    assert plan_reason(snapshot, factor) is not None
+    object.__setattr__(factor, "template_key", "not_a_key")
+    assert plan_reason(snapshot, factor) is None
+

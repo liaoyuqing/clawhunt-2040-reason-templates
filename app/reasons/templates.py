@@ -48,7 +48,13 @@ def get_template(key: str) -> str:
 
 
 def render(key: str, values: Mapping[str, str]) -> str:
-    """Render one template with the supplied values."""
+    """Render one template with the supplied values.
+
+    Formatting is a single pass over the template, so a value that happens to
+    contain braces is copied verbatim and never re-expanded. Only the template
+    itself is parsed; a placeholder left unresolved there is an error, never a
+    silently truncated sentence.
+    """
 
     template = get_template(key)
     try:
