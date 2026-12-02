@@ -1,0 +1,51 @@
+{
+  "run_id": "run-2040-case08",
+  "generated_at": "2026-12-02T01:35:00+00:00",
+  "demand": {
+    "entity_id": "demand-1008",
+    "demand_type_name": "找客户",
+    "track": "企业服务",
+    "region": "华东",
+    "source_label": "需求登记",
+    "updated_at": "2026-11-02T00:00:00+00:00"
+  },
+  "candidate": {
+    "entity_id": "company-2008",
+    "region": "华东",
+    "region_source": "会员资料",
+    "region_updated_at": "2026-08-01T00:00:00+00:00",
+    "capabilities": [
+      {
+        "name": "财税服务",
+        "region": "华东",
+        "source": "会员自填",
+        "updated_at": "2026-07-01T00:00:00+00:00"
+      }
+    ],
+    "tags": [
+      {
+        "name": "企业服务",
+        "source": "行业标签",
+        "updated_at": "2026-06-01T00:00:00+00:00"
+      }
+    ]
+  },
+  "factors": [
+    {
+      "factor": "supply_demand_complement",
+      "contribution": 4.99,
+      "template_key": "complement",
+      "capability_ref": 0
+    },
+    {
+      "factor": "industry_chain",
+      "contribution": 3,
+      "template_key": "chain"
+    },
+    {
+      "factor": "region_proximity",
+      "contribution": -1,
+      "template_key": "region"
+    }
+  ]
+}

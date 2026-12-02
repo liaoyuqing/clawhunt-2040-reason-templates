@@ -1,0 +1,46 @@
+{
+  "run_id": "run-2040-case05",
+  "generated_at": "2026-12-02T01:20:00+00:00",
+  "demand": {
+    "entity_id": "demand-1005",
+    "demand_type_name": "找渠道",
+    "track": "智能制造",
+    "region": "华北",
+    "source_label": "需求登记",
+    "updated_at": "2026-11-05T06:00:00+00:00"
+  },
+  "candidate": {
+    "entity_id": "company-2005",
+    "region": "华北",
+    "region_source": "会员资料",
+    "region_updated_at": "2026-06-01T00:00:00+00:00",
+    "capabilities": [
+      {
+        "name": "产线改造",
+        "region": "华北",
+        "source": "会员自填",
+        "updated_at": "2026-02-03T00:00:00+00:00"
+      }
+    ],
+    "tags": [
+      {
+        "name": "工业自动化",
+        "source": "行业标签",
+        "updated_at": "2026-04-11T07:45:00+00:00"
+      }
+    ]
+  },
+  "factors": [
+    {
+      "factor": "region_proximity",
+      "contribution": 10,
+      "template_key": "region"
+    },
+    {
+      "factor": "capability_tag_match",
+      "contribution": 6,
+      "template_key": "tag_match",
+      "tag_ref": 0
+    }
+  ]
+}

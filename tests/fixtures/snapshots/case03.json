@@ -1,0 +1,46 @@
+{
+  "run_id": "run-2040-case03",
+  "generated_at": "2026-12-02T01:10:00+00:00",
+  "demand": {
+    "entity_id": "demand-1003",
+    "demand_type_name": "找客户",
+    "track": "企业服务",
+    "region": "华东",
+    "source_label": "需求登记",
+    "updated_at": "2026-11-12T03:00:00+00:00"
+  },
+  "candidate": {
+    "entity_id": "company-2003",
+    "region": "华东",
+    "region_source": "会员资料",
+    "region_updated_at": "2026-09-19T00:00:00+00:00",
+    "capabilities": [
+      {
+        "name": "培训服务",
+        "region": "华东",
+        "source": "会员自填",
+        "updated_at": "2026-10-02T00:00:00+00:00"
+      }
+    ],
+    "tags": [
+      {
+        "name": "企业服务",
+        "source": "行业标签",
+        "updated_at": "2026-09-01T00:00:00+00:00"
+      }
+    ]
+  },
+  "factors": [
+    {
+      "factor": "supply_demand_complement",
+      "contribution": 4.99,
+      "template_key": "complement",
+      "capability_ref": 0
+    },
+    {
+      "factor": "industry_chain",
+      "contribution": 5,
+      "template_key": "chain"
+    }
+  ]
+}

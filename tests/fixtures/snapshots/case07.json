@@ -1,0 +1,51 @@
+{
+  "run_id": "run-2040-case07",
+  "generated_at": "2026-12-02T01:30:00+00:00",
+  "demand": {
+    "entity_id": "demand-1007",
+    "demand_type_name": "找客户",
+    "track": "企业服务",
+    "region": "华东",
+    "source_label": "需求登记",
+    "updated_at": "2026-11-21T00:00:00+00:00"
+  },
+  "candidate": {
+    "entity_id": "company-2007",
+    "region": "华东",
+    "region_source": "会员资料",
+    "region_updated_at": "2026-10-20T00:00:00+00:00",
+    "capabilities": [
+      {
+        "name": "渠道资源",
+        "region": "华东",
+        "source": "会员自填（联系人手机 13700003333）",
+        "updated_at": "2026-11-25T00:00:00+00:00"
+      }
+    ],
+    "tags": [
+      {
+        "name": "企业服务",
+        "source": "行业标签",
+        "updated_at": "2026-09-09T00:00:00+00:00"
+      }
+    ]
+  },
+  "factors": [
+    {
+      "factor": "supply_demand_complement",
+      "contribution": 12,
+      "template_key": "complement",
+      "capability_ref": 0
+    },
+    {
+      "factor": "industry_chain",
+      "contribution": 7,
+      "template_key": "chain"
+    },
+    {
+      "factor": "region_proximity",
+      "contribution": 6,
+      "template_key": "region"
+    }
+  ]
+}

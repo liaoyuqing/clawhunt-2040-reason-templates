@@ -1,0 +1,8 @@
+[project]
+name = "clawhunt-2040-reason-templates"
+version = "1.0.0"
+description = "Template driven recommendation reasons with field level evidence"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

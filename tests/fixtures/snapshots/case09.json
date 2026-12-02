@@ -1,0 +1,68 @@
+{
+  "run_id": "run-2040-case09",
+  "generated_at": "2026-12-02T01:40:00+00:00",
+  "demand": {
+    "entity_id": "demand-1009",
+    "demand_type_name": "找渠道",
+    "track": "产业园区",
+    "region": "华南",
+    "source_label": "需求登记",
+    "updated_at": "2026-10-15T00:00:00+00:00"
+  },
+  "candidate": {
+    "entity_id": "company-2009",
+    "region": "华南",
+    "region_source": "园区台账",
+    "region_updated_at": "2026-03-31T00:00:00+00:00",
+    "capabilities": [
+      {
+        "name": "园区招商",
+        "region": "华南",
+        "source": "会员自填",
+        "updated_at": "2026-06-18T00:00:00+00:00"
+      }
+    ],
+    "tags": [
+      {
+        "name": "产业园区",
+        "source": "行业标签",
+        "updated_at": "2026-02-02T00:00:00+00:00"
+      },
+      {
+        "name": "上下游",
+        "source": "行业标签",
+        "updated_at": "2026-01-05T00:00:00+00:00"
+      }
+    ]
+  },
+  "factors": [
+    {
+      "factor": "capability_tag_match",
+      "contribution": 8,
+      "template_key": "tag_match",
+      "tag_ref": 0
+    },
+    {
+      "factor": "region_proximity",
+      "contribution": 8,
+      "template_key": "region"
+    },
+    {
+      "factor": "industry_chain",
+      "contribution": 8,
+      "template_key": "chain"
+    },
+    {
+      "factor": "supply_demand_complement",
+      "contribution": 8,
+      "template_key": "complement",
+      "capability_ref": 0
+    },
+    {
+      "factor": "capability_tag_match",
+      "contribution": 8,
+      "template_key": "tag_match",
+      "tag_ref": 1
+    }
+  ]
+}

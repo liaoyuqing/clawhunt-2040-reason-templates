@@ -1,0 +1,51 @@
+{
+  "run_id": "run-2040-case04",
+  "generated_at": "2026-12-02T01:15:00+00:00",
+  "demand": {
+    "entity_id": "demand-1004",
+    "demand_type_name": "找渠道",
+    "track": "现代物流",
+    "region": "华东",
+    "source_label": "需求登记",
+    "updated_at": "2026-11-09T01:00:00+00:00"
+  },
+  "candidate": {
+    "entity_id": "company-2004",
+    "region": "华南",
+    "region_source": "会员资料",
+    "region_updated_at": "2025-12-20T00:00:00+00:00",
+    "capabilities": [
+      {
+        "name": "跨境物流",
+        "region": "华南",
+        "source": "会员自填",
+        "updated_at": "2025-12-05T10:00:00+00:00"
+      }
+    ],
+    "tags": [
+      {
+        "name": "现代物流",
+        "source": "行业标签",
+        "updated_at": "2026-05-20T00:00:00+00:00"
+      }
+    ]
+  },
+  "factors": [
+    {
+      "factor": "supply_demand_complement",
+      "contribution": 11,
+      "template_key": "complement",
+      "capability_ref": 0
+    },
+    {
+      "factor": "region_proximity",
+      "contribution": 9,
+      "template_key": "region"
+    },
+    {
+      "factor": "industry_chain",
+      "contribution": 6,
+      "template_key": "chain"
+    }
+  ]
+}

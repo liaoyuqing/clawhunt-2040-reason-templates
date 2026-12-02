@@ -1,0 +1,67 @@
+{
+  "run_id": "run-2040-case06",
+  "generated_at": "2026-12-02T01:25:00+00:00",
+  "demand": {
+    "entity_id": "demand-1006",
+    "demand_type_name": "找渠道",
+    "track": "企业服务",
+    "region": "华东",
+    "source_label": "需求登记",
+    "updated_at": "2026-10-01T00:00:00+00:00"
+  },
+  "candidate": {
+    "entity_id": "company-2006",
+    "region": "华东",
+    "region_source": "会员资料",
+    "region_updated_at": "2026-09-01T00:00:00+00:00",
+    "capabilities": [
+      {
+        "name": "渠道资源",
+        "region": "华东",
+        "source": "会员自填",
+        "updated_at": "2026-11-02T00:00:00+00:00"
+      }
+    ],
+    "tags": [
+      {
+        "name": "企业服务",
+        "source": "行业标签",
+        "updated_at": "2026-08-08T00:00:00+00:00"
+      }
+    ],
+    "contacts": {
+      "phone": "13700002222",
+      "mobile": "13700002223",
+      "email": "member-a@example-fake.test",
+      "wechat": "fake_wx_0001"
+    },
+    "staff_note": "客户嫌贵，别再让价",
+    "remark": "内部备注：这家老板脾气差",
+    "owner_comment": "只在内部可见"
+  },
+  "relations": [
+    {
+      "type": "competitor",
+      "target_entity_id": "company-2099",
+      "note": "同业竞争关系"
+    },
+    {
+      "type": "conflict",
+      "target_entity_id": "company-2098",
+      "note": "曾经有过纠纷"
+    }
+  ],
+  "factors": [
+    {
+      "factor": "supply_demand_complement",
+      "contribution": 9.5,
+      "template_key": "complement",
+      "capability_ref": 0
+    },
+    {
+      "factor": "industry_chain",
+      "contribution": 6,
+      "template_key": "chain"
+    }
+  ]
+}
