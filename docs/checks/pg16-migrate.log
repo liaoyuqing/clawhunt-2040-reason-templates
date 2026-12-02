@@ -1,0 +1,28 @@
+# PostgreSQL 16 migration cycle for the three match tables
+# commands: python -m alembic current / downgrade base / upgrade head / current
+# connection URL supplied by CLAWHUNT_DATABASE_URL at run time; not recorded here.
+
+--- current (before) ---
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+0001_match_tables (head)
+
+--- downgrade base ---
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0001_match_tables -> , create match tables
+
+--- upgrade head ---
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_match_tables, create match tables
+
+--- current (after) ---
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+0001_match_tables (head)
+
+--- server and tables (inside the same database) ---
+server_version=16.16
+tables=alembic_version,match_factor,match_reason,match_snapshot
+MIGRATE_EXIT=0
