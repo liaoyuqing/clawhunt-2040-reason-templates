@@ -155,11 +155,47 @@ def test_contributions_are_strictly_non_increasing() -> None:
         assert values == sorted(values, reverse=True), case
 
 
-def test_rank_factors_cuts_after_the_fourth() -> None:
+def test_rank_factors_keeps_every_qualifying_factor() -> None:
     snapshot = MatchSnapshot.from_payload(load_payload("case02"))
     ranked = rank_factors(snapshot.factors)
-    assert len(ranked) == 4
-    assert [factor.contribution for factor in ranked] == [12.0, 9.0, 8.5, 8.0]
+    assert len(ranked) == 6
+    assert [factor.contribution for factor in ranked] == [12.0, 9.0, 8.5, 8.0, 6.5, 5.0]
+
+
+def test_rank_factors_drops_a_factor_below_the_threshold_before_ranking() -> None:
+    snapshot = MatchSnapshot.from_payload(load_payload("case03"))
+    ranked = rank_factors(snapshot.factors)
+    assert [factor.contribution for factor in ranked] == [5.0]
+    assert all(qualifies(factor.contribution) for factor in ranked)
+
+
+def test_a_lower_ranked_factor_takes_the_slot_of_an_unstatable_one() -> None:
+    """Backfill: the cap applies to produced reasons, not to the ranked list."""
+
+    from app.reasons import generator as generator_module
+
+    snapshot = MatchSnapshot.from_payload(load_payload("case02"))
+    ranked = rank_factors(snapshot.factors)
+    highest = ranked[0]
+    assert highest.contribution == 12.0
+    real_build = generator_module.build_reason
+
+    def refuse_the_highest(snap: MatchSnapshot, factor: object) -> object:
+        if factor is highest:
+            return None
+        return real_build(snap, factor)  # type: ignore[arg-type]
+
+    original = generator_module.build_reason
+    generator_module.build_reason = refuse_the_highest  # type: ignore[assignment]
+    try:
+        produced = generator_module.generate_reasons(snapshot)
+    finally:
+        generator_module.build_reason = original  # type: ignore[assignment]
+
+    contributions = [reason.contribution for reason in produced]
+    assert len(produced) == MAX_REASONS
+    assert contributions == [9.0, 8.5, 8.0, 6.5]
+    assert 12.0 not in contributions
 
 
 def test_ties_keep_the_snapshot_order() -> None:

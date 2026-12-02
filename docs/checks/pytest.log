@@ -1,116 +1,19 @@
-============================= test session starts =============================
-platform win32 -- Python 3.11.9, pytest-8.3.4 -- <venv>
-cachedir: <tmp>
-metadata: <omitted>
-rootdir: <repo>
-configfile: pyproject.toml
-testpaths: tests
-plugins: asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
-asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
-collecting ... collected 96 items
+command: -m pytest -q -o addopts=
+exit_code: 0
+summary_line: 102 passed, 1 warning in 2.12s
 
-tests/test_generator.py::test_reasons_match_the_expected_snapshot[case01] PASSED [  1%]
-tests/test_generator.py::test_reasons_match_the_expected_snapshot[case02] PASSED [  2%]
-tests/test_generator.py::test_reasons_match_the_expected_snapshot[case03] PASSED [  3%]
-tests/test_generator.py::test_reasons_match_the_expected_snapshot[case04] PASSED [  4%]
-tests/test_generator.py::test_reasons_match_the_expected_snapshot[case05] PASSED [  5%]
-tests/test_generator.py::test_reasons_match_the_expected_snapshot[case06] PASSED [  6%]
-tests/test_generator.py::test_reasons_match_the_expected_snapshot[case07] PASSED [  7%]
-tests/test_generator.py::test_reasons_match_the_expected_snapshot[case08] PASSED [  8%]
-tests/test_generator.py::test_reasons_match_the_expected_snapshot[case09] PASSED [  9%]
-tests/test_generator.py::test_reasons_match_the_expected_snapshot[case10] PASSED [ 10%]
-tests/test_generator.py::test_the_snapshot_file_covers_exactly_the_ten_cases PASSED [ 11%]
-tests/test_generator.py::test_generated_count_never_exceeds_the_expected_count PASSED [ 12%]
-tests/test_generator.py::test_expected_snapshot_is_a_real_file_not_an_inline_literal PASSED [ 13%]
-tests/test_generator.py::test_evidence_field_paths_never_point_at_contact_fields PASSED [ 14%]
-tests/test_generator.py::test_reason_text_never_contains_contact_shapes PASSED [ 15%]
-tests/test_generator.py::test_staff_remark_never_reaches_text_or_evidence PASSED [ 16%]
-tests/test_generator.py::test_competitor_and_conflict_relations_are_ignored PASSED [ 17%]
-tests/test_generator.py::test_factor_whose_source_carries_a_phone_number_is_dropped PASSED [ 18%]
-tests/test_generator.py::test_the_guard_rejects_a_phone_number PASSED    [ 19%]
-tests/test_generator.py::test_the_guard_rejects_an_email_address PASSED  [ 20%]
-tests/test_generator.py::test_the_guard_rejects_competitor_wording PASSED [ 21%]
-tests/test_generator.py::test_the_guard_rejects_a_contact_field_path PASSED [ 22%]
-tests/test_generator.py::test_the_guard_rejects_a_staff_remark_field_path PASSED [ 23%]
-tests/test_generator.py::test_guard_accepts_a_clean_sentence PASSED      [ 25%]
-tests/test_generator.py::test_six_qualifying_factors_yield_exactly_four_reasons PASSED [ 26%]
-tests/test_generator.py::test_contributions_are_strictly_non_increasing PASSED [ 27%]
-tests/test_generator.py::test_rank_factors_cuts_after_the_fourth PASSED  [ 28%]
-tests/test_generator.py::test_ties_keep_the_snapshot_order PASSED        [ 29%]
-tests/test_generator.py::test_a_fifth_qualifying_factor_is_cut_off PASSED [ 30%]
-tests/test_generator.py::test_boundary_4_99_is_below_the_threshold PASSED [ 31%]
-tests/test_generator.py::test_boundary_5_00_is_at_the_threshold PASSED   [ 32%]
-tests/test_generator.py::test_negative_contribution_is_dropped PASSED    [ 33%]
-tests/test_generator.py::test_all_factors_below_the_threshold_yield_no_reason PASSED [ 34%]
-tests/test_generator.py::test_threshold_constant_is_five PASSED          [ 35%]
-tests/test_generator.py::test_every_evidence_item_has_the_six_documented_keys PASSED [ 36%]
-tests/test_generator.py::test_evidence_values_come_from_the_snapshot PASSED [ 37%]
-tests/test_generator.py::test_every_quoted_fragment_inside_a_reason_is_traceable PASSED [ 38%]
-tests/test_generator.py::test_regenerated_results_are_byte_identical PASSED [ 39%]
-tests/test_generator.py::test_no_language_model_dependency_exists_in_the_app PASSED [ 40%]
-tests/test_generator.py::test_region_factor_is_skipped_when_the_two_regions_differ PASSED [ 41%]
-tests/test_generator.py::test_chain_factor_is_skipped_when_no_tag_matches_the_track PASSED [ 42%]
-tests/test_generator.py::test_unknown_template_key_is_skipped PASSED     [ 43%]
-tests/test_generator.py::test_referenced_capability_index_must_exist PASSED [ 44%]
-tests/test_generator.py::test_template_edit_propagates_into_generated_reasons PASSED [ 45%]
-tests/test_snapshot.py::test_case_list_has_ten_snapshots PASSED          [ 46%]
-tests/test_snapshot.py::test_fixture_parses_into_a_snapshot[case01] PASSED [ 47%]
-tests/test_snapshot.py::test_fixture_parses_into_a_snapshot[case02] PASSED [ 48%]
-tests/test_snapshot.py::test_fixture_parses_into_a_snapshot[case03] PASSED [ 50%]
-tests/test_snapshot.py::test_fixture_parses_into_a_snapshot[case04] PASSED [ 51%]
-tests/test_snapshot.py::test_fixture_parses_into_a_snapshot[case05] PASSED [ 52%]
-tests/test_snapshot.py::test_fixture_parses_into_a_snapshot[case06] PASSED [ 53%]
-tests/test_snapshot.py::test_fixture_parses_into_a_snapshot[case07] PASSED [ 54%]
-tests/test_snapshot.py::test_fixture_parses_into_a_snapshot[case08] PASSED [ 55%]
-tests/test_snapshot.py::test_fixture_parses_into_a_snapshot[case09] PASSED [ 56%]
-tests/test_snapshot.py::test_fixture_parses_into_a_snapshot[case10] PASSED [ 57%]
-tests/test_snapshot.py::test_unknown_keys_are_not_copied_to_the_views PASSED [ 58%]
-tests/test_snapshot.py::test_capability_field_prefix_uses_the_array_index PASSED [ 59%]
-tests/test_snapshot.py::test_month_label_renders_year_and_month[2026-11-20T09:30:00+00:00-2026-11] PASSED [ 60%]
-tests/test_snapshot.py::test_month_label_renders_year_and_month[2026-01-05T00:00:00+00:00-2026-01] PASSED [ 61%]
-tests/test_snapshot.py::test_month_label_renders_year_and_month[2025-12-05T10:00:00Z-2025-12] PASSED [ 62%]
-tests/test_snapshot.py::test_month_label_renders_year_and_month[2026-08-12T03:00:00+08:00-2026-08] PASSED [ 63%]
-tests/test_snapshot.py::test_month_label_rejects_a_bad_timestamp PASSED  [ 64%]
-tests/test_snapshot.py::test_missing_demand_field_is_rejected PASSED     [ 65%]
-tests/test_snapshot.py::test_missing_capability_field_is_rejected PASSED [ 66%]
-tests/test_snapshot.py::test_factor_without_resolvable_template_key_is_rejected PASSED [ 67%]
-tests/test_snapshot.py::test_default_template_key_is_derived_from_the_factor_name PASSED [ 68%]
-tests/test_snapshot.py::test_negative_reference_is_rejected PASSED       [ 69%]
-tests/test_snapshot.py::test_contribution_must_be_a_number PASSED        [ 70%]
-tests/test_snapshot.py::test_repository_roundtrip_keeps_the_payload PASSED [ 71%]
-tests/test_snapshot.py::test_repository_stores_factors_one_row_each PASSED [ 72%]
-tests/test_snapshot.py::test_missing_snapshot_raises_not_found PASSED    [ 73%]
-tests/test_snapshot.py::test_soft_deleted_snapshot_is_not_loaded PASSED  [ 75%]
-tests/test_snapshot.py::test_reasons_are_persisted_with_rank_order PASSED [ 76%]
-tests/test_snapshot.py::test_health_endpoint PASSED                      [ 77%]
-tests/test_snapshot.py::test_endpoint_accepts_an_inline_snapshot PASSED  [ 78%]
-tests/test_snapshot.py::test_endpoint_rejects_two_sources_at_once PASSED [ 79%]
-tests/test_snapshot.py::test_endpoint_reports_missing_snapshot PASSED    [ 80%]
-tests/test_snapshot.py::test_endpoint_can_persist_generated_reasons PASSED [ 81%]
-tests/test_templates.py::test_registry_exposes_the_four_documented_keys PASSED [ 82%]
-tests/test_templates.py::test_every_template_renders_without_leftover_braces[chain] PASSED [ 83%]
-tests/test_templates.py::test_every_template_renders_without_leftover_braces[complement] PASSED [ 84%]
-tests/test_templates.py::test_every_template_renders_without_leftover_braces[region] PASSED [ 85%]
-tests/test_templates.py::test_every_template_renders_without_leftover_braces[tag_match] PASSED [ 86%]
-tests/test_templates.py::test_template_variables_are_known[chain] PASSED [ 87%]
-tests/test_templates.py::test_template_variables_are_known[complement] PASSED [ 88%]
-tests/test_templates.py::test_template_variables_are_known[region] PASSED [ 89%]
-tests/test_templates.py::test_template_variables_are_known[tag_match] PASSED [ 90%]
-tests/test_templates.py::test_complement_variables_are_in_source_order PASSED [ 91%]
-tests/test_templates.py::test_unknown_key_raises_unknown_template PASSED [ 92%]
-tests/test_templates.py::test_missing_value_raises_missing_template_value PASSED [ 93%]
-tests/test_templates.py::test_templates_carry_no_contact_or_relation_wording[chain] PASSED [ 94%]
-tests/test_templates.py::test_templates_carry_no_contact_or_relation_wording[complement] PASSED [ 95%]
-tests/test_templates.py::test_templates_carry_no_contact_or_relation_wording[region] PASSED [ 96%]
-tests/test_templates.py::test_templates_carry_no_contact_or_relation_wording[tag_match] PASSED [ 97%]
-tests/test_templates.py::test_editing_the_template_changes_the_sentence PASSED [ 98%]
-tests/test_templates.py::test_template_module_exposes_no_prebuilt_sentences PASSED [100%]
-
+--- stdout ---
+........................................................................ [ 70%]
+..............................                                           [100%]
 ============================== warnings summary ===============================
-<path>
-  <path>
+..\..\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\starlette\testclient.py:40
+  <venv>\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
     _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 96 passed, 1 warning in 1.60s ========================
-PYTEST_EXIT=0
+102 passed, 1 warning in 2.12s
+--- stderr ---
+<venv>\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))

@@ -36,11 +36,17 @@ def qualifies(contribution: float) -> bool:
 
 
 def rank_factors(factors: Sequence[Factor]) -> list[Factor]:
-    """Keep the qualifying factors, highest contribution first, at most four."""
+    """Keep every qualifying factor, highest contribution first.
+
+    Filtering by contribution happens here and only here, before anything is
+    rendered, so a factor below the threshold can never occupy a slot. The cap
+    of four is applied while reasons are produced, which lets a lower ranked
+    qualifying factor take the place of one whose text cannot be stated safely.
+    """
 
     eligible = [factor for factor in factors if qualifies(factor.contribution)]
     eligible.sort(key=lambda factor: (-factor.contribution, factor.position))
-    return eligible[:MAX_REASONS]
+    return eligible
 
 
 def generate_reasons(snapshot: MatchSnapshot) -> list[Reason]:
@@ -49,8 +55,11 @@ def generate_reasons(snapshot: MatchSnapshot) -> list[Reason]:
     reasons: list[Reason] = []
     for factor in rank_factors(snapshot.factors):
         reason = build_reason(snapshot, factor)
-        if reason is not None:
-            reasons.append(reason)
+        if reason is None:
+            continue
+        reasons.append(reason)
+        if len(reasons) == MAX_REASONS:
+            break
     return reasons
 
 
